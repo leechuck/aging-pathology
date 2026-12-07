@@ -1,0 +1,32 @@
+study_strain	vcf_sample	status	primary_eligible	evidence_or_limitation
+129S1/SvImJ	129S1_SvImJ	exact	1	VCF punctuation normalization only
+A/J	A_J	exact	1	VCF punctuation normalization only
+AKR/J	AKR_J	exact	1	VCF punctuation normalization only
+BALB/cByJ	BALB_cByJ	exact	1	VCF punctuation normalization only
+BTBR T<+> tf/J	BTBR_T+_Itpr3tf_J	documented_alias	1	https://www.informatics.jax.org/strain/MGI%3A2162761
+BUB/BnJ	BUB_BnJ	exact	1	VCF punctuation normalization only
+C3H/HeJ	C3H_HeJ	exact	1	VCF punctuation normalization only
+C57BL/10J	C57BL_10J	exact	1	VCF punctuation normalization only
+C57BL/6J		reference_only	0	GRCm39 reference; no sequenced sample in this VCF; never silently assign reference genotypes
+C57BLKS/J		absent_from_joint_calls	0	Search hits were fecal metagenomes, not host germline genomes
+C57BR/cdJ	C57BR_cdJ	exact	1	VCF punctuation normalization only
+C57L/J	C57L_J	exact	1	VCF punctuation normalization only
+CAST/EiJ	CAST_EiJ	exact	1	VCF punctuation normalization only
+CBA/J	CBA_J	exact	1	VCF punctuation normalization only
+DBA/2J	DBA_2J	exact	1	VCF punctuation normalization only
+FVB/NJ	FVB_NJ	exact	1	VCF punctuation normalization only
+KK/HlJ	KK_HiJ	documented_alias	1	https://tumor.informatics.jax.org/mtbwi/strainDetails.do?key=4405
+LP/J	LP_J	exact	1	VCF punctuation normalization only
+MRL/MpJ		absent_from_joint_calls	0	Exact NCBI HiFi run SRR33132802; processed calls not yet obtained
+NOD.B10Sn-H2<b>/J		absent_from_joint_calls	0	NOD_ShiLtJ is not this congenic strain; no substitution
+NON/ShiLtJ	NON_LtJ	documented_alias	1	https://tumor.informatics.jax.org/mtbwi/pathologyImageDetails.do?key=2836
+NZO/H1LtJ	NZO_HlLtJ	documented_alias	1	https://tumor.informatics.jax.org/mtbwi/strainDetails.do?key=4581
+NZW/LaCJ	NZW_LacJ	capitalization_normalization	1	Case-only difference; no substrain substitution
+P/J		absent_from_joint_calls	0	Exact NCBI HiFi run SRR33132786; PL/J is a different strain
+PL/J	PL_J	exact	1	VCF punctuation normalization only
+PWD/PhJ		absent_from_joint_calls	0	Exact assembly GCA_029233825.1; PWK/PhJ is a different strain
+RIIIS/J	RIIIS_J	exact	1	VCF punctuation normalization only
+SJL/J	SJL_J	exact	1	VCF punctuation normalization only
+SM/J	SM_J	exact	1	VCF punctuation normalization only
+SWR/J	SWR_J	exact	1	VCF punctuation normalization only
+WSB/EiJ	WSB_EiJ	exact	1	VCF punctuation normalization only

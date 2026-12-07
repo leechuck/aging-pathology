@@ -1,0 +1,8 @@
+from pathlib import Path
+import urllib.request,json,concurrent.futures
+p=Path(__file__).resolve().parents[2];o=p/'literature/metadata';o.mkdir(exist_ok=True)
+items={'sundberg2011':'10.3402/pba.v1i0.7179','sundberg2016':'10.1177/0300985815612556','moeller2014':'10.1111/acel.12226','hayamizu2005':'10.1186/gb-2005-6-3-r29','geropath2019':'10.1007/s11357-019-00088-w','schofield2010':'10.1177/0300985810374845','alghamdi2019':'10.1038/s41598-019-40368-1','prufer2007':'10.1186/1471-2105-8-41','snyder2016':'10.1177/0300985815610391','anderson2001':'10.1111/j.1442-9993.2001.01070.pp.x','anderson2006':'10.1111/j.1541-0420.2005.00440.x','yuan2009':'10.1111/j.1474-9726.2009.00478.x'}
+def fetch(it):
+ k,doi=it;u='https://api.crossref.org/works/'+urllib.parse.quote(doi,safe='');data=(o/(k+'.json')).read_bytes() if (o/(k+'.json')).exists() else urllib.request.urlopen(u,timeout=45).read();(o/(k+'.json')).write_bytes(data);m=json.loads(data)['message'];author=' and '.join(a.get('family','')+', '+a.get('given','') for a in m.get('author',[]));author=author.replace('N. Schofield, Paul','Schofield, Paul N.') if k=='sundberg2011' else author;yr=m.get('published-print',m.get('published'))['date-parts'][0][0];fields={'author':author,'title':m['title'][0],'journal':m['container-title'][0],'year':yr,'volume':m.get('volume',''),'number':m.get('issue',''),'pages':m.get('page',m.get('article-number','')),'doi':doi};return '@article{'+k+',\n'+',\n'.join('  '+a+' = {'+str(v).replace('&',r'\&')+'}' for a,v in fields.items() if v)+'\n}\n'
+results=[fetch(it) for it in items.items()]
+(p/'paper/reanalysis-refs.bib').write_text('\n'.join(results));print('verified',len(results),'bibliographic records')

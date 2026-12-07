@@ -1,0 +1,6 @@
+a<-commandArgs(trailingOnly=FALSE);root<-normalizePath(file.path(dirname(sub('--file=','',a[grepl('^--file=',a)])),'../..'));o<-file.path(root,'code/results/reanalysis')
+x<-read.delim(file.path(o,'enrichment_raw.tsv'),check.names=FALSE)
+x$q<-ave(x$p,interaction(x$ontology,x$sex,x$cohort,drop=TRUE),FUN=function(p)p.adjust(p,'BH'))
+x$q_global<-p.adjust(x$p,'BH');stopifnot(all(is.finite(x$q)))
+write.table(x,file.path(o,'enrichment.tsv'),sep='\t',row.names=FALSE,quote=FALSE)
+print(with(x,table(ontology,q<.05)))

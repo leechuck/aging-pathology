@@ -1,0 +1,52 @@
+# Common-variant analysis protocol
+
+6 December 2026, fixed before inspecting common-variant association results. This is an exploratory analysis of an existing cohort, not prospective preregistration. All new computations run on IBEX through Slurm; the workstation supplies verified files only.
+
+## Sources and quality control
+
+Primary: MGP REL-2112-v8, GRCm39, the 24 exact/documented-alias strains with fixed-age pathology. CAST has only terminal pathology and is excluded from the fixed-age scan. Autosome-only biallelic PASS SNPs; mask FI other than 1, heterozygous and missing genotypes before requiring complete calls. Retain polymorphic sites for kinship; a tested marker additionally requires at least five homozygous strains in each allele group within its actual phenotype sample. Do not infer reference genotypes for C57BL/6J or substitute congenic/related strains.
+
+Secondary: independently generated Ren et al. long-read SNP/indel calls. Match strains explicitly, compare shared SNP coordinates and alleles, quantify genotype concordance and inspect discordant identities before analysis. Current conservative mapping has 21 strains; 129S1 spelling remains unresolved until additional provenance/sequence evidence is examined. KK.Cg-Ay/J is excluded as a substitute for KK/HlJ. Indels remain a separate source family unless normalization and concordance justify integration. The SV call catalogue has no explicit reference calls and cannot support absence-based association tests without additional genotyping.
+
+## Phenotype family and sampling
+
+There are 18 planned primary phenotype slots:
+
+- Neoplastic and non-neoplastic lesion-site counts at 12 months, at 20 months, and their cross-sectional 20-minus-12-month differences (six traits).
+- Cardiac mineralization, cardiac fibrosis, extracardiac mineralization, female bone fibro-osseous lesions, direct lymphoma and renal amyloid at each fixed age (12 traits).
+
+For both-sex endpoints, require at least three mice in each sex at the relevant age and average the two sex-specific means with equal weights. Female bone lesions require at least five females. Age differences require the same strain to satisfy the criteria at both ages. At least 12 strains must be available to fit a scan, and disease scans additionally require recorded positives in at least five strains. Export failures and their counts. These rules bound computational eligibility; they do not establish adequate power.
+
+Count phenotypes use log(1 + lesion count) at mouse level before averaging. Binary phenotypes use the Anscombe-adjusted arcsine-square-root of each sex-specific proportion, asin(sqrt((k+3/8)/(n+3/4))). Save raw means/prevalences alongside transformed outcomes. Within-age sampling weights reflect the sum of squared sex weights divided by cell sizes; age-difference weights add the two age variances. Residual-variance weights are normalized to mean one and applied through explicit GLS whitening and an orthogonal intercept-preserving rotation; the native GEMMA `-widv` path is excluded after an independent contract test failed. The model estimates their overall scale. Raw count/proportion models and empirical sampling-variance weights provide sensitivity analyses; evidence remains conditional on the model's variance assumptions.
+
+The primary comparison uses the fixed-age cohorts. Collection-year-7-only comparisons, exclusion of anatomical conflicts, and a classical-strain panel are sensitivity analyses. Terminal mice remain separate. Cross-sectional age differences describe animals surviving to each sampling age, not longitudinal ageing rates. Zero denotes no recorded endpoint; tissue-examination denominators are still unavailable.
+
+## Association and multiplicity
+
+Use standard GEMMA v0.98.5 linear mixed-model likelihood-ratio tests (run `-lmm 4` to also retain effect estimates and Wald/score diagnostics; the likelihood-ratio p-value remains primary), with an intercept and a marker-derived relationship matrix. Construct kinship from quality-controlled, LD-pruned autosomal markers with PLINK, using leave-one-chromosome-out matrices for the tested chromosome. Export marker/strain order and verify it at every interface. Identical genotype partitions may be tested once only within the same phenotype sample and chromosome/kinship matrix; retain every original locus and allele orientation in the mapping.
+
+Report all tested families, estimates, diagnostics and failures. Control the exploratory primary family across all 18 planned phenotype slots and all tested chromosome-specific genotype partitions. Calibrate maxima under fitted relatedness-aware null simulations before interpreting genome-wide evidence; do not permute strain labels freely under kinship. At least 999 null simulations are required when empirical family thresholds need probabilities below 0.01. Null simulation and model-refitting details must be recorded with the implementation. Nominal hits alone do not become biological findings.
+
+For any surviving signal, rerun the conventional per-variant model, inspect relatedness and residual diagnostics, check allele-group support and source concordance, compare classical/common-year/variance-weight sensitivities, and omit each strain in turn. Sparse deletion analyses describe influence; they do not create independent replication. If a signal cannot survive meaningful robustness checks, report its instability rather than declaring a locus discovered.
+
+## Genes and ontologies
+
+Map supported loci with a pinned GRCm39 gene annotation and preserve noncoding possibilities. Do not call a nearest gene causal. Account for LD before counting loci or genes. Enrichment must use the actually tested, callable gene universe, preserve ontology relation semantics and versions, and address locus size/gene density and variant opportunity. FUNC/OntoFUNC may supply category-test probabilities, with a locus-aware null or an appropriate standard locus-enrichment tool for calibration. An empty or inadequate set of supported loci yields a documented non-estimable enrichment analysis, not enrichment of selected nominal or literature candidates.
+
+All scripts, source hashes, seeds, software versions, complete outputs and exclusion reasons will be archived, replayed and reflected in the manuscript before this goal is marked complete.
+
+### Null calibration implementation (before association results)
+
+For each chromosome/phenotype unit, use GEMMA's fitted null variance components to simulate Gaussian outcomes with covariance vg*K + ve*diag(weights) and the fitted intercept. Seed by a fixed root seed, chromosome, stable phenotype digest and replicate index. Refit GEMMA for every replicate and retain its minimum likelihood-ratio p-value across all tested genotype partitions. This is model-based plug-in calibration, not an exact permutation test. Report Monte Carlo intervals and acknowledge uncertainty in fitted variance components. Correct chromosome-level empirical probabilities by 19*18, avoiding a claim of a single coherent genome-wide null covariance when LOCO matrices differ. Start with 999 replicates; this cannot resolve family significance at 0.05 after 342-fold adjustment. Any potentially supported family must be extended to at least 9,999 replicates and assessed for simulation uncertainty before interpretation. A 10-replicate run is an interface/runtime pilot only, never evidence of significance. Preserve complete simulation minima and checkpoint hashes.
+
+### Strain identity discrepancy and independent adjudication
+
+Before inspecting association results, sentinel comparisons identified a reciprocal C57L/J–LP/J discrepancy between MGP and the long-read source: labelled identities agree at only about 55%, while reciprocal identities agree above 99.8%. Independent CGD-MDA1 array genotypes, lifted from GRCm38 to GRCm39 using the archived UCSC chain, agree with the MGP labels at 1895/1898 informative C57L sites and 1890/1893 LP sites. This supports MGP's identities and a reciprocal label discrepancy in the long-read resource. Preserve the published long-read labels in source files; exclude both disputed long-read samples from inferential validation until source provenance resolves them. Do not silently relabel them. MGP scans require this independent identity check to have at least 100 informative markers and >=99% agreement per strain. The discrepancy and exclusion must appear in the reproducibility report; published candidate results do not depend on long-read C57L/LP genotypes.
+
+### Simulation precision and extension decision
+
+Initial calibration uses replicate indices 0--998. Units whose 95% Monte Carlo lower bound remains compatible with family probability <=0.05 are selected for a fixed 29,999-replicate precision run using disjoint indices 1000--30998. The final empirical probability for these units uses only this independent precision run, rather than pooling or stopping when significance is reached. The higher fixed count permits a zero-exceedance family probability of 342/30000 and an upper 95% Monte Carlo bound below 0.05. Report intervals and require the corrected upper bound to be <=0.05 for numerically resolved support, alongside robustness requirements. This extension rule is set before inspecting association minima or null-simulation results.
+
+### Correct implementation of the prespecified weighted model
+
+The intended model remains covariance vg*Kc + ve*D, with kinship centered within the phenotype sample and D containing normalized sampling-variance weights. Independent tests showed GEMMA v0.98.5's native residual-weight path does not implement that covariance consistently. Its initial results and simulations are invalidated. Corrected fits whiten all variables by D^(-1/2), then apply a common orthogonal rotation that makes the transformed intercept constant; this prevents GEMMA from adding an unintended second intercept. Supply the transformed covariance eigenvectors and eigenvalues directly, preserving the GLS likelihood. Validate against exact WLS and independent direct Gaussian ML. Corrected inference uses `work/association/corrected/`, a fixed 100-region GEMMA optimisation search, and the Barcelona BLAS kernel. Null outcomes must be generated under the corrected eigensystem and refitted with the same procedure. Transformed-marker allele-frequency output is a numerical diagnostic; biological allele-group counts come from original 0/2 genotypes. Do not interpret transformed-space PVE as biological heritability.

@@ -1,0 +1,32 @@
+study_strain	source_strain	vcf_sample	run	eligible	status
+129S1/SvImJ	129S1/SvlmJ	129S1	SRR33132799	0	unresolved_orthographic_alias
+A/J	A/J	AJ	SRR33132815	1	exact
+AKR/J	AKR/J	AKR	SRR33132808	1	exact
+BALB/cByJ				0	absent_no_substitution
+BTBR T<+> tf/J	BTBR T+ Itpr3tf/J	BTBR	SRR33132797	1	documented_alias_or_capitalization
+BUB/BnJ	BUB/BnJ	BUB	SRR33132796	1	exact
+C3H/HeJ	C3H/HeJ	C3H	SRR33132806	1	exact
+C57BL/10J	C57BL/10J	B10J	SRR33132803	1	exact
+C57BL/6J			SRR33132814	0	absent_no_substitution
+C57BLKS/J				0	absent_no_substitution
+C57BR/cdJ				0	absent_no_substitution
+C57L/J	C57L/J	C57L	SRR33132792	1	exact
+CAST/EiJ	CAST/EiJ	CAST	SRR33132785	1	exact
+CBA/J	CBA/J	CBA	SRR33132781	1	exact
+DBA/2J	DBA/2J	DBA2J	SRR33132779	1	exact
+FVB/NJ	FVB/NJ	FVB	SRR33132778	1	exact
+KK/HlJ				0	absent_no_substitution
+LP/J	LP/J	LP	SRR33132776	1	exact
+MRL/MpJ	MRL/MpJ	MRL	SRR33132802	1	exact
+NOD.B10Sn-H2<b>/J				0	absent_no_substitution
+NON/ShiLtJ				0	absent_no_substitution
+NZO/H1LtJ	NZO/HILtJ	NZO	SRR33132801	1	documented_alias_or_capitalization
+NZW/LaCJ	NZW/LacJ	NZW	SRR33132810	1	documented_alias_or_capitalization
+P/J	P/J	PJ	SRR33132786	1	exact
+PL/J	PL/J	PL	SRR33132790	1	exact
+PWD/PhJ				0	absent_no_substitution
+RIIIS/J				0	absent_no_substitution
+SJL/J	SJL/J	SJL	SRR33132804	1	exact
+SM/J	SM/J	SMJ	SRR33132793	1	exact
+SWR/J	SWR/J	SWR	SRR33132800	1	exact
+WSB/EiJ	WSB/EiJ	WSB	SRR33132782	1	exact

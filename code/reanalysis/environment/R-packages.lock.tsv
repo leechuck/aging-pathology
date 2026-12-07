@@ -1,0 +1,20 @@
+package	version	dependencies
+brglm2	0.9.2	MASS,Matrix,nnet,enrichwith,numDeriv
+cluster	2.1.8.1	
+enrichwith	0.3.1	
+jsonlite	1.9.1	
+lattice	0.22-7	
+MASS	7.3-65	
+Matrix	1.7-3	lattice
+mgcv	1.9-3	nlme,Matrix
+nlme	3.1-168	lattice
+nnet	7.3-20	
+numDeriv	2016.8-1.1	
+ordinal	2023.12-4.1	ucminf,MASS,Matrix,numDeriv,nlme
+permute	0.9-7	
+rrBLUP	4.6.3	
+sandwich	3.1-1	zoo
+survival	3.8-3	Matrix
+ucminf	1.2.2	
+vegan	2.6-10	permute,lattice,MASS,cluster,mgcv
+zoo	1.8-14	lattice

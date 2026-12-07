@@ -1,0 +1,8 @@
+# Recorded Python 3.13 environment. Debian matplotlib 3.10.1+dfsg1 maps
+# to upstream 3.10.1; this is a documented rebuild target, not a byte-identical OS.
+numpy==2.2.4
+pandas==3.0.3
+scipy==1.15.3
+networkx==3.6.1
+rdflib==7.6.0
+matplotlib==3.10.1

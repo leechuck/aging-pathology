@@ -1,0 +1,100 @@
+{
+  "R": "4.5.0",
+  "packages": [
+    {
+      "name": "brglm2",
+      "version": "0.9.2",
+      "dependencies": ["MASS", "Matrix", "nnet", "enrichwith", "numDeriv"]
+    },
+    {
+      "name": "cluster",
+      "version": "2.1.8.1",
+      "dependencies": []
+    },
+    {
+      "name": "enrichwith",
+      "version": "0.3.1",
+      "dependencies": []
+    },
+    {
+      "name": "jsonlite",
+      "version": "1.9.1",
+      "dependencies": []
+    },
+    {
+      "name": "lattice",
+      "version": "0.22-7",
+      "dependencies": []
+    },
+    {
+      "name": "MASS",
+      "version": "7.3-65",
+      "dependencies": []
+    },
+    {
+      "name": "Matrix",
+      "version": "1.7-3",
+      "dependencies": "lattice"
+    },
+    {
+      "name": "mgcv",
+      "version": "1.9-3",
+      "dependencies": ["nlme", "Matrix"]
+    },
+    {
+      "name": "nlme",
+      "version": "3.1-168",
+      "dependencies": "lattice"
+    },
+    {
+      "name": "nnet",
+      "version": "7.3-20",
+      "dependencies": []
+    },
+    {
+      "name": "numDeriv",
+      "version": "2016.8-1.1",
+      "dependencies": []
+    },
+    {
+      "name": "ordinal",
+      "version": "2023.12-4.1",
+      "dependencies": ["ucminf", "MASS", "Matrix", "numDeriv", "nlme"]
+    },
+    {
+      "name": "permute",
+      "version": "0.9-7",
+      "dependencies": []
+    },
+    {
+      "name": "rrBLUP",
+      "version": "4.6.3",
+      "dependencies": []
+    },
+    {
+      "name": "sandwich",
+      "version": "3.1-1",
+      "dependencies": "zoo"
+    },
+    {
+      "name": "survival",
+      "version": "3.8-3",
+      "dependencies": "Matrix"
+    },
+    {
+      "name": "ucminf",
+      "version": "1.2.2",
+      "dependencies": []
+    },
+    {
+      "name": "vegan",
+      "version": "2.6-10",
+      "dependencies": ["permute", "lattice", "MASS", "cluster", "mgcv"]
+    },
+    {
+      "name": "zoo",
+      "version": "1.8-14",
+      "dependencies": "lattice"
+    }
+  ]
+}

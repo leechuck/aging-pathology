@@ -1,0 +1,42 @@
+[
+  {
+    "name": "mgp_REL2021_snps.vcf.gz",
+    "url": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_snps.vcf.gz",
+    "md5": "d9fd3d1e03648f65cdbd02505b68b1db",
+    "checksum_source": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_snps.vcf.gz.md5",
+    "reference": "GRCm39",
+    "release": "REL-2112-v8"
+  },
+  {
+    "name": "mgp_REL2021_indels.vcf.gz",
+    "url": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_indels.vcf.gz",
+    "md5": "72b19457a3bcb38d3661326b00107cdc",
+    "checksum_source": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_indels.vcf.gz.md5",
+    "reference": "GRCm39",
+    "release": "REL-2112-v8"
+  },
+  {
+    "name": "mgp_REL2021_snps.vcf.gz.csi",
+    "url": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_snps.vcf.gz.csi",
+    "md5": "79af7c5543a5d2b33d2b248addb3d6c1",
+    "checksum_source": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_snps.vcf.gz.csi.md5",
+    "reference": "GRCm39",
+    "release": "REL-2112-v8"
+  },
+  {
+    "name": "mgp_REL2021_indels.vcf.gz.csi",
+    "url": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_indels.vcf.gz.csi",
+    "md5": "55b4fa569b24ec5f058f7ac7e5fd004b",
+    "checksum_source": "http://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_indels.vcf.gz.csi.md5",
+    "reference": "GRCm39",
+    "release": "REL-2112-v8"
+  },
+  {
+    "name": "GCA_029233825.1_ASM2923382v1_genomic.fna.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/029/233/825/GCA_029233825.1_ASM2923382v1/GCA_029233825.1_ASM2923382v1_genomic.fna.gz",
+    "md5": "4e725547996ebe50a49e0478c829a798",
+    "checksum_source": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/029/233/825/GCA_029233825.1_ASM2923382v1/md5checksums.txt",
+    "strain": "PWD/PhJ",
+    "assembly": "GCA_029233825.1"
+  }
+]

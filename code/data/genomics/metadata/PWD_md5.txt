@@ -1,0 +1,12 @@
+432325b36ec9340558f1a9e562865729  ./annotation_hashes.txt
+33641cd6163b5f8fe0b56fe479937af1  ./GCA_029233825.1_ASM2923382v1_assembly_report.txt
+21247bf272c2c0e8ee9e5e8e44fdb06b  ./GCA_029233825.1_ASM2923382v1_assembly_stats.txt
+30d85197977ff4f0ab7389cb1c42343e  ./GCA_029233825.1_ASM2923382v1_assembly_structure/Primary_Assembly/component_localID2acc
+f8f608b67a1c9a9260ad82a1d2a6c98c  ./GCA_029233825.1_ASM2923382v1_assembly_structure/Primary_Assembly/scaffold_localID2acc
+6f87de2a3e672f58d53297981297690e  ./GCA_029233825.1_ASM2923382v1_assembly_structure/Primary_Assembly/unplaced_scaffolds/AGP/unplaced.scaf.agp.gz
+a94a71adc6440450f3150d9b0d7e4355  ./GCA_029233825.1_ASM2923382v1_assembly_structure/Primary_Assembly/unplaced_scaffolds/FASTA/unplaced.scaf.fna.gz
+3479d6379d731f6ed3c8726bdd5e35e7  ./GCA_029233825.1_ASM2923382v1_feature_count.txt.gz
+4e725547996ebe50a49e0478c829a798  ./GCA_029233825.1_ASM2923382v1_genomic.fna.gz
+681838bf655f748d24f4124b6e8394c0  ./GCA_029233825.1_ASM2923382v1_genomic_gaps.txt.gz
+d8dda643e644017ece7dce67ef0102ba  ./GCA_029233825.1_ASM2923382v1_genomic.gbff.gz
+4acaff854ab1b78dc87641ff75034754  ./GCA_029233825.1_ASM2923382v1_wgsmaster.gbff.gz
